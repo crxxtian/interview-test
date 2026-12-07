@@ -1,0 +1,15 @@
+{
+  "symbol": "ETH-USD",
+  "bids": [
+    { "price": 2817.42, "size": 1.5 },
+    { "price": 2817.31, "size": 2.1 },
+    { "price": 2817.12, "size": 0.8 },
+    { "price": 2816.95, "size": 3.4 }
+  ],
+  "asks": [
+    { "price": 2817.58, "size": 1.2 },
+    { "price": 2817.72, "size": 2.6 },
+    { "price": 2817.91, "size": 0.9 },
+    { "price": 2818.06, "size": 1.7 }
+  ]
+}

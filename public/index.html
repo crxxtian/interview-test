@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Market Depth | Candidate Exercise</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Engineering exercise · Market data</p>
+        <h1>Market Depth</h1>
+        <p>Order book snapshot for ETH-USD</p>
+      </header>
+      <section class="stats">
+        <div><span>Best bid</span><strong id="best-bid">—</strong></div>
+        <div><span>Best ask</span><strong id="best-ask">—</strong></div>
+        <div><span>Spread</span><strong id="spread">—</strong></div>
+      </section>
+      <section class="books">
+        <div><h2>Bids</h2><table><thead><tr><th>Price</th><th>Size</th></tr></thead><tbody id="bids"></tbody></table></div>
+        <div><h2>Asks</h2><table><thead><tr><th>Price</th><th>Size</th></tr></thead><tbody id="asks"></tbody></table></div>
+      </section>
+    </main>
+    <script type="module">
+      const money = (value) => value == null ? '—' : '$' + value.toFixed(2);
+      const response = await fetch('/api/book');
+      const book = await response.json();
+      document.querySelector('#best-bid').textContent = money(book.bestBid);
+      document.querySelector('#best-ask').textContent = money(book.bestAsk);
+      document.querySelector('#spread').textContent = money(book.spread);
+      for (const side of ['bids', 'asks']) {
+        const rows = book[side].map(({ price, size }) =>
+          '<tr><td>' + money(price) + '</td><td>' + size.toFixed(2) + '</td></tr>'
+        );
+        document.querySelector('#' + side).innerHTML = rows.join('');
+      }
+    </script>
+  </body>
+</html>
