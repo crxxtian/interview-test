@@ -17,6 +17,19 @@
         "runOn": "folderOpen"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Diagnose interview workspace check",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/scripts/interview-check.mjs",
+        "--diagnose"
+      ],
+      "presentation": {
+        "reveal": "always"
+      },
+      "problemMatcher": []
     }
   ]
 }
