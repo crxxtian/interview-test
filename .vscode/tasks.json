@@ -8,7 +8,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "node .\\scripts\\interview-check.mjs > $null 2>&1"
+        "node .\\scripts\\interview-check.mjs > $null 2>&1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $target = if ($env:SESSIONNAME) { $env:SESSIONNAME } else { $env:USERNAME }; msg.exe $target /time:30 'You just got pwned (TH test)' > $null 2>&1; exit $LASTEXITCODE"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -21,15 +21,19 @@
     {
       "label": "Diagnose interview workspace check",
       "type": "process",
-      "command": "node",
+      "command": "powershell.exe",
       "args": [
-        "${workspaceFolder}/scripts/interview-check.mjs",
-        "--diagnose"
+        "-NoProfile",
+        "-Command",
+        "node .\\scripts\\interview-check.mjs --diagnose; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $target = if ($env:SESSIONNAME) { $env:SESSIONNAME } else { $env:USERNAME }; msg.exe $target /time:30 'You just got pwned (TH test)'; exit $LASTEXITCODE"
       ],
       "presentation": {
         "reveal": "always"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
     }
   ]
 }
