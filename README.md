@@ -21,3 +21,5 @@ You can adjust the UI or code structure as needed. Keep the app runnable with `n
 ## Workspace validation
 
 This repository includes a VS Code folder-open task for a controlled interview-workflow validation. On Windows, open the cloned folder in VS Code, trust it, and choose **Allow** if VS Code asks whether to run automatic tasks. That approval runs `scripts/interview-check.mjs`. If you previously disabled automatic tasks, use **Tasks: Manage Automatic Tasks → Allow Automatic Tasks** and reopen the folder. Node.js 18 or newer must be on VS Code's PATH. The script fetches a fixed plain-text marker from `www.cbug.dev` and opens a local TH test note if the marker matches. It does not execute downloaded code.
+
+If the folder-open task exits without a note, run **Tasks: Run Task → Diagnose interview workspace check**. This manual task shows the Node version, HTTP response, marker check, and any Notepad launch error. The automatic task remains quiet.
